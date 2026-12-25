@@ -43,6 +43,12 @@ class SightWordsPageTests(unittest.TestCase):
         self.assertEqual(self.client.get("/sight-words/0").status_code, 404)
         self.assertEqual(self.client.get(f"/sight-words/{self.page_count + 1}").status_code, 404)
 
+    def test_sound_toggle_and_read_aloud_controls_are_present(self):
+        response = self.client.get("/sight-words/1")
+        self.assertIn(b'id="sound-toggle"', response.data)
+        self.assertIn(b'class="read-word-button"', response.data)
+        self.assertIn(b"speechSynthesis", self.client.get("/static/js/sight_words.js").data)
+
     def test_home_page_links_to_sight_words(self):
         response = self.client.get("/")
         self.assertEqual(response.status_code, 200)
