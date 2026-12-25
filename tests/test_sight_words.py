@@ -47,7 +47,11 @@ class SightWordsPageTests(unittest.TestCase):
         response = self.client.get("/sight-words/1")
         self.assertIn(b'id="sound-toggle"', response.data)
         self.assertIn(b'class="read-word-button"', response.data)
-        self.assertIn(b"speechSynthesis", self.client.get("/static/js/sight_words.js").data)
+        script_response = self.client.get("/static/js/sight_words.js")
+        try:
+            self.assertIn(b"speechSynthesis", script_response.data)
+        finally:
+            script_response.close()
 
     def test_home_page_links_to_sight_words(self):
         response = self.client.get("/")
