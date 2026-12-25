@@ -1,9 +1,14 @@
+import json
 import os
+from pathlib import Path
 
-from flask import Flask, render_template
+from flask import Flask, abort, render_template
 
 
 app = Flask(__name__)
+PAGE_SIZE = 100
+SIGHT_WORDS_PATH = Path(__file__).parent / "data" / "sight_words.json"
+SIGHT_WORD_ICONS = ["📚", "🌈", "🦋", "⭐", "🐝", "☀️", "🌻", "🎈", "🐳", "🪁"]
 app.config.update(
     SECRET_KEY=os.environ.get("FLASK_SECRET_KEY"),
     SESSION_COOKIE_SECURE=True,
@@ -65,6 +70,39 @@ LETTERS = [
 @app.route("/")
 def index():
     return render_template("index.html", letters=LETTERS)
+
+
+@app.route("/sight-words/")
+@app.route("/sight-words/<int:page>")
+def sight_words(page=1):
+    with SIGHT_WORDS_PATH.open(encoding="utf-8") as words_file:
+        source = json.load(words_file)
+
+    words = [word for group in source["pages"] for word in group["words"]]
+    page_count = (len(words) + PAGE_SIZE - 1) // PAGE_SIZE
+    if page < 1 or page > page_count:
+        abort(404)
+
+    start = (page - 1) * PAGE_SIZE
+    page_words = words[start:start + PAGE_SIZE]
+    icons = ["📚", "🌈", "🦋", "⭐", "🐝", "☀️", "🌻", "🎈", "🐳", "🪁"]
+    cards = [
+        {
+            "word": word,
+            "icon": icons[(start + index) % len(icons)],
+            "description": f"Look for “{word}” when you read a story.",
+        }
+        for index, word in enumerate(page_words)
+    ]
+    return render_template(
+        "sight_words.html",
+        cards=cards,
+        current_page=page,
+        page_count=page_count,
+        previous_page=page - 1 if page > 1 else None,
+        next_page=page + 1 if page < page_count else None,
+        total_words=len(words),
+    )
 
 
 if __name__ == "__main__":
