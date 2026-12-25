@@ -21,3 +21,6 @@
   .sight-word-card { min-height: 135px; padding: .8rem .55rem; }
   .page-navigation { flex-wrap: wrap; justify-content: center; }
 }
+
+.sight-words-link { display: inline-block; padding: .8rem 1rem; color: #4937a3; background: #fff; border: 2px solid #7159d9; border-radius: 12px; font-weight: 700; text-decoration: none; }
+.sight-words-link:focus-visible { outline: 3px solid #ef9c00; outline-offset: 3px; }
