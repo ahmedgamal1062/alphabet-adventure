@@ -1,0 +1,23 @@
+.sight-words-page { max-width: 1120px; margin: 0 auto; padding: 2rem 1rem 3rem; }
+.sight-words-header { text-align: center; margin-bottom: 2rem; }
+.back-link { display: inline-block; color: #4937a3; font-weight: 700; margin-bottom: 1.5rem; }
+.sight-words-toolbar { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 1.5rem 0; }
+.sight-words-toolbar h2 { margin: 0; color: #30245f; }
+.sight-words-toolbar p { margin: 0; color: #5e5870; }
+.sight-word-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 1rem; }
+.sight-word-card { min-height: 150px; padding: 1rem; text-align: center; background: #fff; border: 2px solid #e7e1ff; border-radius: 18px; box-shadow: 0 5px 14px #30245f12; }
+.sight-word-picture { display: block; font-size: 2rem; line-height: 1.2; }
+.sight-word-card h3 { margin: .45rem 0; color: #30245f; font-size: 1.45rem; }
+.sight-word-card p { margin: 0; color: #5e5870; font-size: .92rem; }
+.page-navigation { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
+.page-link { display: inline-block; padding: .8rem 1rem; color: #fff; background: #7159d9; border-radius: 12px; font-weight: 700; text-decoration: none; }
+.page-link:focus-visible, .back-link:focus-visible { outline: 3px solid #ef9c00; outline-offset: 3px; }
+.page-link-disabled { color: #625d70; background: #eeeaf8; }
+.page-status { color: #30245f; font-weight: 700; }
+@media (max-width: 600px) {
+  .sight-words-toolbar { display: block; text-align: center; }
+  .sight-words-toolbar p { margin-top: .4rem; }
+  .sight-word-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+  .sight-word-card { min-height: 135px; padding: .8rem .55rem; }
+  .page-navigation { flex-wrap: wrap; justify-content: center; }
+}
