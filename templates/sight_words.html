@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/sight_words.css') }}">
   </head>
-  <body>
+  <body class="reading-practice">
     <main class="sight-words-page">
       <header class="sight-words-header">
         <a class="back-link" href="{{ url_for('index') }}">← Alphabet Adventure</a>
@@ -24,18 +24,20 @@
           <h2 id="word-list-title">Page {{ current_page }} of {{ page_count }}</h2>
           <p>{{ cards|length }} words on this page · {{ total_words }} words total</p>
         </div>
+        <a class="skip-words" href="#page-navigation">Skip to page navigation</a>
         <div class="sight-word-grid">
           {% for card in cards %}
           <article class="sight-word-card">
             <h3>{{ card.word }}</h3>
             <p>{{ card.description }}</p>
-            <button class="read-word-button" type="button" data-word="{{ card.word }}" data-description="{{ card.description }}">Read aloud</button>
+            <button class="read-word-button" type="button" aria-label="Read aloud: {{ card.word }}"
+                    data-word="{{ card.word }}" data-description="{{ card.description }}">Read aloud</button>
           </article>
           {% endfor %}
         </div>
       </section>
 
-      <nav class="page-navigation" aria-label="Sight word pages">
+      <nav id="page-navigation" tabindex="-1" class="page-navigation" aria-label="Sight word pages">
         {% if previous_page %}
         <a class="page-link" href="{{ url_for('sight_words', page=previous_page) }}">← Previous page</a>
         {% else %}

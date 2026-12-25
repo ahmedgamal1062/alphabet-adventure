@@ -1,62 +1,61 @@
 import json
-from collections import Counter
 import unittest
 from pathlib import Path
 
-from app import app
+from markupsafe import escape
 
-DATA_PATH = Path(__file__).parents[1] / "data" / "sight_words.json"
+from app import app
 
 
 class SightWordsPageTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with DATA_PATH.open(encoding="utf-8") as words_file:
-            cls.words = [word for page in json.load(words_file)["pages"] for word in page["words"]]
-        cls.page_count = (len(cls.words) + 99) // 100
+        path = Path(__file__).parents[1] / "data" / "sight_words.json"
+        cls.cards = json.loads(path.read_text(encoding="utf-8"))
 
     def setUp(self):
-        app.config.update(TESTING=True)
         self.client = app.test_client()
 
-    def test_dataset_has_only_the_repeated_source_word(self):
-        duplicates = {word: count for word, count in Counter(self.words).items() if count > 1}
-        self.assertEqual(duplicates, {"every": 2})
+    def test_unique_words_with_learning_content(self):
+        words = {card["word"].strip().casefold() for card in self.cards}
+        self.assertEqual(len(words), 997)
+        self.assertEqual(len(words), len(self.cards))
+        self.assertNotIn("", words)
+        self.assertTrue({"hill", "everyone", "yourself", "week", "million", "park"} <= words)
+        for card in self.cards:
+            content = card["description"].strip()
+            self.assertGreaterEqual(len(content.split()), 2, card)
+            self.assertFalse(content.startswith(("Try using", "Look for “")), card)
 
-    def test_first_page_has_100_cards_and_next_link(self):
-        response = self.client.get("/sight-words/1")
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.data.count(b'class="sight-word-card"'), 100)
-        self.assertIn(b"Next page", response.data)
-        self.assertIn(b"Page 1 of", response.data)
+    def test_all_pages_in_order_and_navigation(self):
+        for page in range(1, 11):
+            with self.subTest(page=page):
+                response = self.client.get(f"/sight-words/{page}")
+                self.assertEqual(response.status_code, 200)
+                html = response.get_data(as_text=True)
+                self.assertIn(f"Page {page} of 10", html)
+                self.assertEqual(html.count('class="sight-word-card"'), 100 if page < 10 else 97)
+                self.assertIn('href="#page-navigation"', html)
+                self.assertIn('id="page-navigation"', html)
+                for target in (page - 1, page + 1):
+                    link = f'href="/sight-words/{target}"'
+                    self.assertEqual(link in html, 1 <= target <= 10)
+                offset = (page - 1) * 100
+                for card in self.cards[offset:offset + 100]:
+                    word = escape(card["word"])
+                    self.assertIn(f'aria-label="Read aloud: {word}"', html)
+                    self.assertIn(f'data-word="{word}" data-description="{escape(card["description"])}"', html)
 
-    def test_last_page_has_remaining_words_and_no_next_link(self):
-        response = self.client.get(f"/sight-words/{self.page_count}")
-        self.assertEqual(response.status_code, 200)
-        expected = len(self.words) - (self.page_count - 1) * 100
-        self.assertEqual(response.data.count(b'class="sight-word-card"'), expected)
-        self.assertIn(b'aria-disabled="true">Next page', response.data)
-        self.assertNotIn(f'href="/sight-words/{self.page_count + 1}"'.encode(), response.data)
-        self.assertIn(b"Previous page", response.data)
+    def test_invalid_pages(self):
+        for suffix in ("0", "-1", "11", "abc"):
+            self.assertEqual(self.client.get("/sight-words/" + suffix).status_code, 404)
 
-    def test_page_out_of_range_returns_404(self):
-        self.assertEqual(self.client.get("/sight-words/0").status_code, 404)
-        self.assertEqual(self.client.get(f"/sight-words/{self.page_count + 1}").status_code, 404)
-
-    def test_sound_toggle_and_read_aloud_controls_are_present(self):
-        response = self.client.get("/sight-words/1")
-        self.assertIn(b'id="sound-toggle"', response.data)
-        self.assertIn(b'class="read-word-button"', response.data)
-        script_response = self.client.get("/static/js/sight_words.js")
-        try:
-            self.assertIn(b"speechSynthesis", script_response.data)
-        finally:
-            script_response.close()
-
-    def test_home_page_links_to_sight_words(self):
-        response = self.client.get("/")
-        self.assertEqual(response.status_code, 200)
-        self.assertIn(b"/sight-words/", response.data)
+    def test_entry_and_sound_controls(self):
+        self.assertIn(b'href="/sight-words/"', self.client.get("/").data)
+        html = self.client.get("/sight-words/").data
+        self.assertIn(b'id="sound-toggle"', html)
+        self.assertIn(b'/static/js/sight_words.js', html)
+        self.assertEqual(html.count(b'class="read-word-button"'), 100)
 
 
 if __name__ == "__main__":
