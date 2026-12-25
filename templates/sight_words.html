@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#7159d9">
+    <title>Sight Words | Alphabet Adventure</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/sight_words.css') }}">
+  </head>
+  <body class="reading-practice">
+    <main class="sight-words-page">
+      <header class="sight-words-header">
+        <a class="back-link" href="{{ url_for('index') }}">← Alphabet Adventure</a>
+        <p class="eyebrow">READ A LITTLE EVERY DAY</p>
+        <h1>Sight Words</h1>
+        <p class="intro">Practice one word at a time. You can do it!</p>
+        <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false">Sound: Off</button>
+        <p id="sound-status" class="sound-status" aria-live="polite">Sound is off.</p>
+      </header>
+
+      <section aria-labelledby="word-list-title">
+        <div class="sight-words-toolbar">
+          <h2 id="word-list-title">Page {{ current_page }} of {{ page_count }}</h2>
+          <p>{{ cards|length }} words on this page · {{ total_words }} words total</p>
+        </div>
+        <a class="skip-words" href="#page-navigation">Skip to page navigation</a>
+        <div class="sight-word-grid">
+          {% for card in cards %}
+          <article class="sight-word-card">
+            <h3>{{ card.word }}</h3>
+            <p>{{ card.description }}</p>
+            <button class="read-word-button" type="button" aria-label="Read aloud: {{ card.word }}"
+                    data-word="{{ card.word }}" data-description="{{ card.description }}">Read aloud</button>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <nav id="page-navigation" tabindex="-1" class="page-navigation" aria-label="Sight word pages">
+        {% if previous_page %}
+        <a class="page-link" href="{{ url_for('sight_words', page=previous_page) }}">← Previous page</a>
+        {% else %}
+        <span class="page-link page-link-disabled" aria-disabled="true">← Previous page</span>
+        {% endif %}
+        <span class="page-status" aria-current="page">Page {{ current_page }} / {{ page_count }}</span>
+        {% if next_page %}
+        <a class="page-link" href="{{ url_for('sight_words', page=next_page) }}">Next page →</a>
+        {% else %}
+        <span class="page-link page-link-disabled" aria-disabled="true">Next page →</span>
+        {% endif %}
+      </nav>
+    </main>
+    <script src="{{ url_for('static', filename='js/sight_words.js') }}"></script>
+  </body>
+</html>
