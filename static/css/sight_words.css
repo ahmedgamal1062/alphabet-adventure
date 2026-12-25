@@ -6,9 +6,12 @@
 .sight-words-toolbar p { margin: 0; color: #5e5870; }
 .sight-word-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 1rem; }
 .sight-word-card { min-height: 150px; padding: 1rem; text-align: center; background: #fff; border: 2px solid #e7e1ff; border-radius: 18px; box-shadow: 0 5px 14px #30245f12; }
-.sight-word-picture { display: block; font-size: 2rem; line-height: 1.2; }
 .sight-word-card h3 { margin: .45rem 0; color: #30245f; font-size: 1.45rem; }
-.sight-word-card p { margin: 0; color: #5e5870; font-size: .92rem; }
+.sight-word-card p { margin: 0 0 .8rem; color: #5e5870; font-size: .92rem; }
+.sound-toggle, .read-word-button { padding: .65rem .9rem; color: #4937a3; background: #fff; border: 2px solid #7159d9; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer; }
+.sound-toggle { margin-top: .6rem; }
+.sound-status { min-height: 1.4em; font-size: .9rem; }
+.read-word-button:focus-visible, .sound-toggle:focus-visible { outline: 3px solid #ef9c00; outline-offset: 3px; }
 .page-navigation { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; }
 .page-link { display: inline-block; padding: .8rem 1rem; color: #fff; background: #7159d9; border-radius: 12px; font-weight: 700; text-decoration: none; }
 .page-link:focus-visible, .back-link:focus-visible { outline: 3px solid #ef9c00; outline-offset: 3px; }
