@@ -1,4 +1,5 @@
 import json
+from collections import Counter
 import unittest
 from pathlib import Path
 
@@ -17,6 +18,10 @@ class SightWordsPageTests(unittest.TestCase):
     def setUp(self):
         app.config.update(TESTING=True)
         self.client = app.test_client()
+
+    def test_dataset_has_only_the_repeated_source_word(self):
+        duplicates = {word: count for word, count in Counter(self.words).items() if count > 1}
+        self.assertEqual(duplicates, {"every": 2})
 
     def test_first_page_has_100_cards_and_next_link(self):
         response = self.client.get("/sight-words/1")
