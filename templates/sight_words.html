@@ -15,6 +15,8 @@
         <p class="eyebrow">READ A LITTLE EVERY DAY</p>
         <h1>Sight Words</h1>
         <p class="intro">Practice one word at a time. You can do it!</p>
+        <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false">Sound: Off</button>
+        <p id="sound-status" class="sound-status" aria-live="polite">Sound is off.</p>
       </header>
 
       <section aria-labelledby="word-list-title">
@@ -25,9 +27,9 @@
         <div class="sight-word-grid">
           {% for card in cards %}
           <article class="sight-word-card">
-            <span class="sight-word-picture" aria-hidden="true">{{ card.icon }}</span>
             <h3>{{ card.word }}</h3>
             <p>{{ card.description }}</p>
+            <button class="read-word-button" type="button" data-word="{{ card.word }}" data-description="{{ card.description }}">Read aloud</button>
           </article>
           {% endfor %}
         </div>
@@ -47,5 +49,6 @@
         {% endif %}
       </nav>
     </main>
+    <script src="{{ url_for('static', filename='js/sight_words.js') }}"></script>
   </body>
 </html>
