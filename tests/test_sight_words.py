@@ -30,7 +30,7 @@ class SightWordsPageTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         expected = len(self.words) - (self.page_count - 1) * 100
         self.assertEqual(response.data.count(b'class="sight-word-card"'), expected)
-        self.assertNotIn(b"Next page &rarr;", response.data)
+        self.assertNotIn(b"Next page", response.data)
         self.assertIn(b"Previous page", response.data)
 
     def test_page_out_of_range_returns_404(self):
