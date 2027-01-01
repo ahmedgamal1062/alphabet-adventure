@@ -68,7 +68,10 @@ LETTERS = [
 
 @app.route("/")
 def index():
-    return render_template("index.html", letters=LETTERS[:1])
+    return render_template(
+        "index.html",
+        letters=LETTERS,
+    )
 
 
 @app.route("/sight-words/")
