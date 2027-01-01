@@ -1,3 +1,7 @@
 __pycache__/
 .venv/
 *.py[cod]
+.coverage
+coverage/
+python-coverage.json
+htmlcov/

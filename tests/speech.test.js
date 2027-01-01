@@ -4,7 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const source = fs.readFileSync(path.join(__dirname, '../static/js/sight_words.js'), 'utf8');
+const filename = path.join(__dirname, '../static/js/sight_words.js');
+const source = fs.readFileSync(filename, 'utf8');
 
 function page(tab = new Map()) {
   const spoken = [];
@@ -41,7 +42,7 @@ function page(tab = new Map()) {
       },
     },
   };
-  vm.runInNewContext(source, { document, window });
+  vm.runInNewContext(source, { document, window }, { filename });
   return { toggle, status, apple, rain, spoken, canceled, lifecycle, window };
 }
 
